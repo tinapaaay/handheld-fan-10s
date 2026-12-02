@@ -1,6 +1,10 @@
 # Handheld Fan 10 S — concept product page
 
-A learning project: an Apple-style product page for the JisuLife Handheld Fan 10 S. Plain HTML, CSS and JavaScript — open `index.html` in a browser.
+A learning project: an Apple-style product page for the JisuLife Handheld Fan 10 S. Plain HTML, CSS and JavaScript.
+
+**Live site:** https://tinapaaay.github.io/handheld-fan-10s/
+
+To run it locally, open `index.html` in a browser.
 
 Not affiliated with JisuLife. Product facts and photos come from the JisuLife Philippines store.
 
