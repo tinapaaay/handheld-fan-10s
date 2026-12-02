@@ -1,0 +1,295 @@
+/* Tokens come straight from DESIGN.md. Use these variables, never raw values. */
+:root {
+  /* Colors — interface */
+  --color-ink: #1d1d1f;
+  --color-gallery-white: #ffffff;
+  --color-studio-mist: #f5f5f7;
+  --color-paper-frost: #fafafc;
+  --color-hairline-silver: #d6d6d6;
+  --color-control-gray: #e6e6e8;
+  --color-slate: #6e6e73;
+  --color-steel: #86868b;
+  --color-apple-blue: #0066cc;
+  --color-pricing-blue: #0071e3;
+  --color-launch-orange: #b64400;
+
+  /* Colors — product render only */
+  --render-face: #1f2126;
+  --render-blade: #8d929c;
+  --render-blue: #c0c7d9;
+  --render-blue-shade: #8990a7;
+  --render-gray: #dedede;
+  --render-gray-shade: #a5a5a5;
+
+  /* Type */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-128: 128px;
+  --section-gap: 90px;
+  --gutter: 16px;
+  --container: 980px;
+
+  /* Shapes */
+  --radius-links: 10px;
+  --radius-navigation: 20px;
+  --radius-cards: 28px;
+  --radius-pills: 36px;
+  --radius-full: 9999px;
+  --ring-steel: 0 0 0 1px var(--color-steel);
+}
+
+/* ---------- Type levels ---------- */
+.t-hero { font: 600 80px/1.05 var(--font-display); letter-spacing: -1.2px; }
+.t-display-md { font: 600 48px/1.08 var(--font-display); letter-spacing: -0.48px; }
+.t-feature { font: 600 40px/1.08 var(--font-display); letter-spacing: 0; }
+.t-card { font: 600 24px/1.17 var(--font-display); letter-spacing: 0; }
+.t-kicker { font: 600 21px/1.19 var(--font-display); letter-spacing: 0.231px; }
+.t-body { font: 400 17px/1.47 var(--font-text); letter-spacing: -0.374px; }
+.t-small { font: 400 14px/1.29 var(--font-text); letter-spacing: -0.224px; }
+.t-label { font: 600 12px/1.33 var(--font-text); letter-spacing: -0.12px; }
+
+@media (max-width: 734px) {
+  .t-hero { font-size: 48px; line-height: 1.08; letter-spacing: -0.48px; }
+  .t-feature { font-size: 28px; line-height: 1.14; }
+  .t-display-md { font-size: 40px; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+body {
+  margin: 0;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  font: 400 17px/1.47 var(--font-text);
+  letter-spacing: -0.374px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--color-apple-blue); text-decoration: none; border-radius: var(--radius-links); }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--color-apple-blue); outline-offset: 2px; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.muted { color: var(--color-slate); }
+.link-chevron::after { content: " \203A"; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Global nav ---------- */
+.global-nav {
+  height: 44px;
+  background: color-mix(in srgb, var(--color-paper-frost) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  font: 400 12px/1 var(--font-text);
+  letter-spacing: -0.12px;
+}
+.global-nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-20); }
+.global-nav a { color: var(--color-ink); opacity: 0.8; }
+.global-nav a:hover { opacity: 1; text-decoration: none; }
+.global-nav .brand { font-weight: 600; font-size: 14px; letter-spacing: -0.224px; opacity: 1; }
+.global-nav ul { display: flex; gap: var(--space-32); list-style: none; margin: 0; padding: 0; }
+@media (max-width: 734px) { .global-nav ul li:nth-child(n+3) { display: none; } }
+
+/* ---------- Local nav ---------- */
+.local-nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--color-gallery-white);
+  border-bottom: 1px solid var(--color-hairline-silver);
+}
+.local-nav .container { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
+.local-nav .title { font: 600 19px/1.21 var(--font-display); letter-spacing: 0.228px; }
+.local-nav .actions { display: flex; align-items: center; gap: var(--space-24); }
+.local-nav .actions a:not(.btn) { color: var(--color-ink); font: 400 12px/1.33 var(--font-text); opacity: 0.8; }
+@media (max-width: 734px) { .local-nav .actions a:not(.btn) { display: none; } }
+
+/* ---------- Buttons & chips ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 28px;
+  padding: var(--space-4) var(--space-12);
+  border: 0; border-radius: var(--radius-full);
+  font: 400 12px/1.33 var(--font-text); letter-spacing: -0.12px;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn-buy { background: var(--color-pricing-blue); color: var(--color-gallery-white); }
+.btn-buy:hover { background: var(--color-apple-blue); }
+.btn-lg { min-height: 44px; padding: var(--space-12) var(--space-24); font-size: 17px; letter-spacing: -0.374px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.chip {
+  background: var(--color-gallery-white); color: var(--color-ink);
+  box-shadow: var(--ring-steel);
+  min-width: 44px; min-height: 36px;
+}
+.chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-gallery-white); box-shadow: none; }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding-top: var(--space-64); overflow: hidden; }
+.hero .launch { color: var(--color-launch-orange); display: block; margin-bottom: var(--space-8); }
+.hero .t-kicker { margin-bottom: var(--space-12); }
+.hero .sub { margin-top: var(--space-16); }
+.hero-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: var(--space-40); }
+.hero-stage .product { height: clamp(420px, 68vh, 620px); }
+.pricing-callout {
+  display: inline-flex; margin-top: var(--space-24); align-items: center; gap: var(--space-16);
+  background: var(--color-gallery-white);
+  border-radius: var(--radius-cards);
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-24);
+  white-space: nowrap;
+}
+.pricing-callout .price { text-align: left; font: 600 14px/1.29 var(--font-text); letter-spacing: -0.224px; }
+.pricing-callout .price span { display: block; font-weight: 400; color: var(--color-slate); }
+
+/* ---------- Anchor nav ---------- */
+.anchor-nav ul {
+  display: flex; justify-content: center; gap: var(--space-40);
+  list-style: none; margin: 0; padding: var(--space-28) var(--gutter);
+  overflow-x: auto;
+}
+.anchor-nav a { color: var(--color-ink); font: 500 17px/25px var(--font-text); letter-spacing: -0.374px; white-space: nowrap; }
+
+/* ---------- Bands ---------- */
+.section { padding: var(--section-gap) 0; }
+.band { background: var(--color-studio-mist); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-20); flex-wrap: wrap; margin-bottom: var(--space-40); }
+
+/* ---------- Highlights carousel ---------- */
+.carousel {
+  display: flex; gap: var(--space-20);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.card {
+  flex: 0 0 min(400px, 85vw);
+  scroll-snap-align: center;
+  background: var(--color-gallery-white);
+  border-radius: var(--radius-cards);
+  padding: var(--space-28);
+  min-height: 420px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+}
+.card-illo { flex: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-24) 0; }
+.card-illo svg { width: 100%; max-height: 200px; }
+.card-illo .tilt { height: 220px; transform: rotate(-16deg); }
+.card .stat { margin-top: var(--space-24); }
+.card .muted { margin-top: var(--space-8); }
+.card-illo > .product:not(.tilt) { height: 240px; }
+
+.playback {
+  display: flex; justify-content: center; margin-top: var(--space-32);
+}
+.playback-pill {
+  display: inline-flex; align-items: center;
+  background: var(--color-control-gray);
+  border-radius: var(--radius-pills);
+  padding: 0 var(--space-8);
+}
+/* Each dot is a 44x44 tap area; the visible dot is drawn small inside it. */
+.dot, .play {
+  width: 44px; height: 44px; padding: 0; border: 0; background: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--color-ink);
+}
+.dot::before {
+  content: ""; width: 8px; height: 8px; border-radius: var(--radius-full);
+  background: var(--color-slate); /* 4.1:1 on Control Gray */
+  transition: width 0.3s ease;
+}
+.dot[aria-current="true"]::before { background: var(--color-ink); width: 24px; }
+.play { font-size: 12px; }
+
+/* ---------- Editorial chapters ---------- */
+.editorial { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-48); align-items: center; }
+.editorial .copy > * + * { margin-top: var(--space-20); }
+.editorial .art { display: flex; justify-content: center; }
+.editorial .art .product { height: clamp(360px, 60vh, 520px); }
+.stats { display: flex; gap: var(--space-40); flex-wrap: wrap; }
+.stats p { color: var(--color-slate); }
+.speed-readout { color: var(--color-slate); margin-top: var(--space-8); min-height: 2.6em; max-width: 34ch; }
+.speed-readout strong { color: var(--color-ink); font-weight: 600; }
+/* Speed meter: five hairline bars that fill with Ink up to the chosen speed */
+.speed-meter { display: flex; align-items: flex-end; gap: var(--space-4); height: 28px; margin-top: var(--space-20); }
+.speed-meter span { width: 8px; border-radius: var(--radius-full); background: var(--color-hairline-silver); transition: background 0.2s ease; }
+.speed-meter span:nth-child(1) { height: 20%; }
+.speed-meter span:nth-child(2) { height: 40%; }
+.speed-meter span:nth-child(3) { height: 60%; }
+.speed-meter span:nth-child(4) { height: 80%; }
+.speed-meter span:nth-child(5) { height: 100%; }
+.speed-meter span.on { background: var(--color-ink); }
+@media (max-width: 734px) {
+  .editorial { grid-template-columns: 1fr; }
+  .editorial .art { order: 2; }
+}
+
+
+/* ---------- Detail cards ---------- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-20); }
+.card.band { background: var(--color-studio-mist); }
+.grid-3 .card { min-height: 0; justify-content: flex-start; }
+.grid-3 .card .icon { width: 40px; height: 40px; margin-bottom: var(--space-24); color: var(--color-ink); }
+@media (max-width: 734px) { .grid-3 { grid-template-columns: 1fr; } }
+
+/* ---------- Finish picker ---------- */
+.finish { text-align: center; }
+.finish .art { display: flex; justify-content: center; margin: var(--space-48) 0 var(--space-32); }
+.finish .art .product { height: clamp(380px, 60vh, 540px); }
+.finish .chips { justify-content: center; }
+.swatch {
+  width: 12px; height: 12px; border-radius: var(--radius-full); display: inline-block; margin-right: var(--space-8);
+  box-shadow: var(--ring-steel); /* keeps the light Gray swatch visible on white */
+}
+.swatch-blue { background: var(--render-blue); }
+.swatch-gray { background: var(--render-gray); }
+
+/* ---------- Specs ---------- */
+.specs dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.specs dt, .specs dd { margin: 0; padding: var(--space-16) 0; border-top: 1px solid var(--color-hairline-silver); }
+.specs dt { color: var(--color-slate); }
+.box-list { list-style: none; padding: 0; margin: 0; display: flex; gap: var(--space-8) var(--space-40); flex-wrap: wrap; }
+
+/* ---------- Buy band ---------- */
+.buy { text-align: center; }
+.buy .container > * + * { margin-top: var(--space-20); }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-studio-mist); color: var(--color-slate);
+  font: 400 12px/1.33 var(--font-text); letter-spacing: -0.12px;
+  padding: var(--space-20) 0 var(--space-40);
+}
+.footer p + p { margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-hairline-silver); }
+
+/* ---------- Product photos ---------- */
+/* Finish colors (for the swatches and battery illustration) live on <body>. */
+body { --body: var(--render-blue); --shade: var(--render-blue-shade); }
+body[data-finish="gray"] { --body: var(--render-gray); --shade: var(--render-gray-shade); }
+
+/* Photos are trimmed tightly around the fan (502x1166), so they're never cropped
+   in CSS: set a height and let the width follow. "multiply" blending makes the
+   white background disappear on Studio Mist. */
+.product {
+  display: block; width: auto; max-width: 100%; object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
