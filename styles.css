@@ -88,6 +88,17 @@ a:hover { text-decoration: underline; }
 .link-chevron::after { content: " \203A"; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Concept note ---------- */
+/* A thin strip above the store nav so visitors know this isn't JisuLife's own page. */
+.concept-note {
+  margin: 0;
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-ink);
+  color: var(--color-gallery-white);
+  font: 400 12px/1.33 var(--font-text);
+  text-align: center;
+}
+
 /* ---------- Global nav ---------- */
 .global-nav {
   height: 44px;
